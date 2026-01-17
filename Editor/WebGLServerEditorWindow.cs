@@ -11,6 +11,7 @@ namespace StinkySteak.WebGLEditorServer
         private Process _process;
         private const string DEFAULT_URL = "http://localhost:" + DEFAULT_PORT;
         private const string DEFAULT_PORT = "8080";
+        private const string MONO_BIN_PATH = @"Data\MonoBleedingEdge\bin\mono.exe";
         private const string WEB_SERVER_PATH = @"Data\PlaybackEngines\WebGLSupport\BuildTools\SimpleWebServer.exe";
 
         private string _lastBuildPath;
@@ -77,12 +78,12 @@ namespace StinkySteak.WebGLEditorServer
             string lastBuildPath = GetLastBuildPath();
 
             _process = new Process();
-            _process.StartInfo.FileName = Path.Combine(apppath, WEB_SERVER_PATH);
-            _process.StartInfo.Arguments = lastBuildPath + $" {DEFAULT_PORT}";
+            _process.StartInfo.FileName = Path.Combine(apppath, MONO_BIN_PATH);
+            _process.StartInfo.Arguments = $"\"{Path.Combine(apppath, WEB_SERVER_PATH)}\" \"{lastBuildPath}\" {DEFAULT_PORT}";
             _process.StartInfo.UseShellExecute = false;
             _process.Start();
 
-            Debug.Log($"[{nameof(WebGLServerEditorWindow)}]: Starting server.... lastBuildPath: {lastBuildPath}");
+            Debug.Log($"[{nameof(WebGLServerEditorWindow)}]: Starting server.... URL: {DEFAULT_URL} lastBuildPath: {lastBuildPath}");
         }
 
         private void TerminateServer()
